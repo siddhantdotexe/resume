@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhant Agrahari - Resume & Bio-data</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav.scrolled {
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .home-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .profile-circle {
+            width: 150px;
+            height: 150px;
+            background: white;
+            color: #667eea;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .home-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .home-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .home-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: -3rem auto 0;
+            padding: 0 2rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* Resume & Biodata Pages */
+        .content-section {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+        }
+
+        .card-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .item {
+            margin-bottom: 2rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .item h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .item h4 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-date {
+            color: #666;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .item ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .item ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .item ul li:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-category h4 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Bio-data specific styles */
+        .bio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .bio-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .bio-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .bio-card h3 i {
+            color: #667eea;
+        }
+
+        .bio-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .bio-item:last-child {
+            border-bottom: none;
+        }
+
+        .bio-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .bio-value {
+            color: #666;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 1s ease;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+
+        .declaration {
+            background: #f0f4ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            margin-top: 2rem;
+        }
+
+        .declaration h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .declaration p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-info-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .home-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .home-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .item-header {
+                flex-direction: column;
+            }
+
+            .item-date {
+                margin-top: 0.5rem;
+            }
+        }
+
+        .download-btn {
+            background: #667eea;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem auto;
+            display: block;
+            width: fit-content;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">SA</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link" data-page="resume"><i class="fas fa-file-alt"></i> Resume</a></li>
+                <li><a href="#" class="nav-link" data-page="biodata"><i class="fas fa-user"></i> Bio-data</a></li>
+                <li><a href="#" class="nav-link" data-page="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="home-section">
+            <div class="profile-circle">SA</div>
+            <h1>Siddhant Agrahari</h1>
+            <h2>Computer Science & Engineering Student</h2>
+            <p>Passionate about Machine Learning, Data Science, and Software Development. Building innovative solutions with Python, Java, and modern technologies.</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="navigateTo('resume')">View Resume</button>
+                <button class="btn btn-secondary" onclick="navigateTo('biodata')">View Bio-data</button>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3>ML & Data Science</h3>
+                <p>Building intelligent systems with Python, Pandas, NumPy, and Scikit-learn.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <h3>Software Development</h3>
+                <p>Experienced in Java, DSA, Python, and JavaScript with strong OOP skills.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Leadership</h3>
+                <p>Operations Lead at SDI Club and Core Team Member of Placement Club.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Page -->
+    <div id="resume" class="page">
+        <div class="content-section">
+            <div class="content-card">
+                <div class="card-header">
+                    <h1>Siddhant Agrahari</h1>
+                    <h2>Computer Science & Engineering Student</h2>
+                    <div class="contact-info">
+                        <span><i class="fas fa-envelope"></i> siddhant.agrahari2004@gmail.com</span>
+                        <span><i class="fas fa-phone"></i> 9616423129</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka</span>
+                    </div>
+                    <div class="contact-info">
+                        <a href="https://linkedin.com" style="color: white;"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com" style="color: white;"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Education -->
+                    <h2 class="section-title">Education</h2>
+                    <div class="item">
+                        <div class="item-header">
+                            <div>
+                                <h3>Bachelor of Engineering (B.E.) in Computer Science & Engineering</h3>
+                                <h4>Bangalore Institute of Technology</h4>
+                                <p>Bengaluru, Karnataka</p>
+                            </div>
+                            <span class="item-date">09/2023 – 09/2027</span>
+                        </div>
+                    </div>
+
+                    <!-- Projects -->
+                    <h2 class="section-title">Personal Projects</h2>
+                    <div class="item">
+                        <div class="item-header">
+                            <div>
+                                <h3>CineVector</h3>
+                                <h4>A Content-Based Movie Recommendation System</h4>
+                            </div>
+                            <span class="item-date">05/2025 – 06/2025</span>
+                        </div>
+                        <ul>
+                            <li>Developed a content-based movie recommendation engine using Python and TF-IDF for feature extraction</li>
+                            <li>Leveraged Pinecone for high-speed vector similarity search to deliver fast and accurate recommendations</li>
+                            <li>Built an interactive UI with Streamlit, integrating the OMDB API to dynamically display movie posters</li>
+                        </ul>
+                    </div>
+
+                    <div class="item">
+                        <div class="item-header">
+                            <div>
+                                <h3>Placement Predictor</h3>
+                                <h4>A predictive model for student placement outcomes</h4>
+                            </div>
+                            <span class="item-date">04/2025 – 04/2025</span>
+                        </div>
+                        <ul>
+                            <li>Developed a predictive model using Logistic Regression to forecast college placement outcomes based on student CGPA and IQ</li>
+                            <li>Implemented the complete end-to-end ML workflow, including data preprocessing, model training, and performance evaluation using Scikit-learn</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skills -->
+                    <h2 class="section-title">Technical Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4>Languages</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Java</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">SQL</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Databases</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Oracle SQL</span>
+                                <span class="skill-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Data Science & ML</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Pandas</span>
+                                <span class="skill-tag">NumPy</span>
+                                <span class="skill-tag">Scikit-learn</span>
+                                <span class="skill-tag">TF-IDF</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>ML Algorithms</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Linear Regression</span>
+                                <span class="skill-tag">Logistic Regression</span>
+                                <span class="skill-tag">Decision Trees</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Tools & Platforms</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag">GitHub</span>
+                                <span class="skill-tag">Jupyter</span>
+                                <span class="skill-tag">VS Code</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Core Concepts</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">DSA (Java)</span>
+                                <span class="skill-tag">OOPS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Positions of Responsibility -->
+                    <h2 class="section-title">Positions of Responsibility</h2>
+                    <div class="item">
+                        <h3>Operations Lead</h3>
+                        <h4>SDI Club</h4>
+                        <p>Managed operational aspects for the university-wide, 24-hour 'Ambition Hackathon,' including complex scheduling, multi-team resource allocation, and technical setup</p>
+                    </div>
+
+                    <div class="item">
+                        <h3>Core Team Member</h3>
+                        <h4>Placement Club</h4>
+                        <p>Co-organized pre-placement talks and skill-building workshops for 50+ students</p>
+                    </div>
+
+                    <!-- Achievements -->
+                    <h2 class="section-title">Achievements</h2>
+                    <div class="item">
+                        <ul>
+                            <li>Demonstrated problem-solving skills through successful participation and performance in coding competitions on platforms including GeeksforGeeks and Leetcode</li>
+                            <li>Completed a personal end-to-end machine learning project, from data collection and cleaning to model building and evaluation, and documented it on GitHub</li>
+                        </ul>
+                    </div>
+
+                    <button class="download-btn"><i class="fas fa-download"></i> Download Resume PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bio-data Page -->
+    <div id="biodata" class="page">
+        <div class="content-section">
+            <div class="content-card">
+                <div class="card-header" style="text-align: center;">
+                    <div class="profile-circle" style="margin: 0 auto 1rem; width: 120px; height: 120px; font-size: 2.5rem;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h1>Bio-Data</h1>
+                    <h2>Siddhant Agrahari</h2>
+                </div>
+
+                <div class="card-body">
+                    <div class="bio-grid">
+                        <!-- Personal Information -->
+                        <div class="bio-card">
+                            <h3><i class="fas fa-user"></i> Personal Information</h3>
+                            <div class="bio-item">
+                                <span class="bio-label">Full Name:</span>
+                                <span class="bio-value">Siddhant Agrahari</span>
+                            </div>
+                            <div class="bio-item">
+                                <span class="bio-label">Date of Birth:</span>
+                                <span class="bio-value">2004</span>
+                            </div>
+                            <div class="bio-item">
+                                <span class="bio-label">Gender:</span>
+                                <span class="bio-value">Male</span>
+                            </div>
+                            <div class="bio-item">
+                                <span class="bio-label">Nationality:</span>
+                                <span class="bio-value">Indian</span>
+                            </div>
+                        </div>
+
+                        <!-- Contact Details -->
+                        <div class="bio-card">
+                            <h3><i class="fas fa-envelope"></i> Contact Details</h3>
+                            <div class="bio-item">
+                                <span class="bio-label">Email:</span>
+                                <span class="bio-value">siddhant.agrahari2004@gmail.com</span>
+                            </div>
+                            <div class="bio-item">
+                                <span class="bio-label">Phone:</span>
+                                <span class="bio-value">9616423129</span>
+                            </div>
+                            <div class="bio-item">
+                                <span class="bio-label">Location:</span>
+                                <span class="bio-value">Bengaluru, Karnataka</span>
+                            </div>
+                        </div>
+
+                        <!-- Educational Background -->
+                        <div class="bio-card">
+                            <h3><i class="fas fa-graduation-cap"></i> Educational Background</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <p style="font-weight: 600; color: #333;">Bachelor's Degree</p>
+                                <p style="color: #666;">B.E. Computer Science & Engineering</p>
+                                <p style="font-size: 0.9rem; color: #888;">Bangalore Institute of Technology, 2023-2027</p>
+                            </div>
+                        </div>
+
+                        <!-- Technical Skills Summary -->
+                        <div class="bio-card">
+                            <h3><i class="fas fa-cog"></i> Technical Proficiency</h3>
+                            <div style="margin-bottom: 0.8rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                    <span class="bio-label">Machine Learning</span>
+                                    <span class="bio-value">Advanced</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill skill-progress" data-width="85"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 0.8rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                    <span class="bio-label">Java and DSA</span>
+                                    <span class="bio-value">Advanced</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill skill-progress" data-width="80"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 0.8rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                    <span class="bio-label">Python</span>
+                                    <span class="bio-value">Expert</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill skill-progress" data-width="90"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hobbies & Interests -->
+                        <div class="bio-card">
+                            <h3><i class="fas fa-heart"></i> Hobbies & Interests</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Coding</span>
+                                <span class="skill-tag">Problem Solving</span>
+                                <span class="skill-tag">AI/ML Research</span>
+                                <span class="skill-tag">Hackathons</span>
+                                <span class="skill-tag">Technology</span>
+                            </div>
+                        </div>
+
+                        <!-- Social Profiles -->
+                        <div class="bio-card">
+                            <h3><i class="fas fa-share-alt"></i> Social Profiles</h3>
+                            <div class="social-links">
+                                <a href="https://linkedin.com" target="_blank">
+                                    <i class="fab fa-linkedin"></i> LinkedIn Profile
+                                </a>
+                            </div>
+                            <div class="social-links">
+                                <a href="https://github.com" target="_blank">
+                                    <i class="fab fa-github"></i> GitHub Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Declaration -->
+                    <div class="declaration">
+                        <h3>Declaration</h3>
+                        <p>I hereby declare that the above-mentioned information is correct up to my knowledge and I bear the responsibility for the correctness of the above-mentioned particulars.</p>
+                        <div>
+                            <p style="font-weight: 600; color: #333;">Siddhant Agrahari</p>
+                            <p style="font-size: 0.9rem; color: #666;">Date: December 07, 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="contact-container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 style="font-size: 2.5rem; color: #333; margin-bottom: 0.5rem;">Get In Touch</h1>
+                <p style="font-size: 1.2rem; color: #666;">Let's discuss opportunities and collaboration</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2 style="margin-bottom: 1.5rem; color: #333;">Send a Message</h2>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Your message here..." required></textarea>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> Message sent successfully!
+                    </div>
+                </div>
+
+                <!-- Contact Info Cards -->
+                <div class="contact-info-cards">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem;">Email</h3>
+                            <p style="color: #666;">siddhant.agrahari2004@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem;">Phone</h3>
+                            <p style="color: #666;">9616423129</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem;">Location</h3>
+                            <p style="color: #666;">Bengaluru, Karnataka, India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div style="width: 100%;">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem;">Connect on Social Media</h3>
+                            <div style="display: flex; gap: 1rem;">
+                                <a href="https://linkedin.com" target="_blank" style="color: white; background: #0077b5; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none;">
+                                    <i class="fab fa-linkedin" style="font-size: 1.2rem;"></i>
+                                </a>
+                                <a href="https://github.com" target="_blank" style="color: white; background: #333; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; text-decoration: none;">
+                                    <i class="fab fa-github" style="font-size: 1.2rem;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Siddhant Agrahari. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Built with HTML, CSS, jQuery & JavaScript</p>
+    </footer>
+
+    <script>
+        // Navigation
+        $(document).ready(function() {
+            // Navbar scroll effect
+            $(window).scroll(function() {
+                if ($(window).scrollTop() > 50) {
+                    $('#navbar').addClass('scrolled');
+                } else {
+                    $('#navbar').removeClass('scrolled');
+                }
+            });
+
+            // Navigation click handler
+            $('.nav-link').click(function(e) {
+                e.preventDefault();
+                const page = $(this).data('page');
+                navigateTo(page);
+            });
+
+            // Animate progress bars when biodata page is visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        $('.skill-progress').each(function() {
+                            const width = $(this).data('width');
+                            $(this).css('width', width + '%');
+                        });
+                    }
+                });
+            });
+
+            const biodataPage = document.getElementById('biodata');
+            if (biodataPage) {
+                observer.observe(biodataPage);
+            }
+
+            // Smooth animations
+            $('.feature-card').hover(
+                function() {
+                    $(this).css('transform', 'translateY(-10px)');
+                },
+                function() {
+                    $(this).css('transform', 'translateY(0)');
+                }
+            );
+        });
+
+        function navigateTo(page) {
+            // Hide all pages
+            $('.page').removeClass('active');
+            
+            // Show selected page
+            $('#' + page).addClass('active');
+            
+            // Update nav links
+            $('.nav-link').removeClass('active');
+            $('.nav-link[data-page="' + page + '"]').addClass('active');
+            
+            // Scroll to top
+            $('html, body').animate({ scrollTop: 0 }, 300);
+        }
+
+        function sendMessage() {
+            const name = $('#name').val();
+            const email = $('#email').val();
+            const message = $('#message').val();
+
+            if (name && email && message) {
+                // Show success message
+                $('#successMessage').fadeIn();
+                
+                // Clear form
+                $('#name').val('');
+                $('#email').val('');
+                $('#message').val('');
+                
+                // Hide success message after 3 seconds
+                setTimeout(function() {
+                    $('#successMessage').fadeOut();
+                }, 3000);
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        // Animate on scroll
+        $(window).scroll(function() {
+            $('.feature-card').each(function() {
+                const elementTop = $(this).offset().top;
+                const viewportBottom = $(window).scrollTop() + $(window).height();
+                
+                if (viewportBottom > elementTop) {
+                    $(this).css('opacity', '1');
+                    $(this).css('transform', 'translateY(0)');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
